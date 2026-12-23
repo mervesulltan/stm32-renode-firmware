@@ -2,10 +2,11 @@ CC      = arm-none-eabi-gcc
 RENODE ?= C:/renode/renode_1.17.1-portable/renode.exe
 
 CPU     = -mcpu=cortex-m4 -mthumb
-CFLAGS  = $(CPU) -std=c11 -Wall -Wextra -O0 -g -ffreestanding
+CFLAGS  = $(CPU) -std=c11 -Wall -Wextra -O0 -g -ffreestanding -Iinclude
 LDFLAGS = $(CPU) -nostdlib -T linker.ld
 
-OBJS    = startup.o main.o
+OBJS    = startup.o main.o gpio.o
+HEADERS = $(wildcard include/*.h)
 
 ifeq ($(OS),Windows_NT)
     RM_FILES = del /q $(OBJS) firmware.elf
@@ -18,7 +19,7 @@ all: firmware.elf
 firmware.elf: $(OBJS) linker.ld
 	$(CC) $(LDFLAGS) $(OBJS) -o $@
 
-%.o: src/%.c
+%.o: src/%.c $(HEADERS)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 run: firmware.elf
