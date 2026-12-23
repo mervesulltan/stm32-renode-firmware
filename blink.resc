@@ -1,0 +1,11 @@
+# Create the virtual board
+include @platforms/boards/stm32f4_discovery-kit.repl
+
+# Load our program into Flash
+sysbus LoadELF $ORIGIN/firmware.elf
+
+# Print a log line every time the LED changes
+logLevel -1 sysbus.gpioPortD.UserLED
+
+# Run the chip for one second
+emulation RunFor "1"

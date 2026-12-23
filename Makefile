@@ -1,0 +1,30 @@
+CC      = arm-none-eabi-gcc
+RENODE ?= C:/renode/renode_1.17.1-portable/renode.exe
+
+CPU     = -mcpu=cortex-m4 -mthumb
+CFLAGS  = $(CPU) -std=c11 -Wall -Wextra -O0 -g -ffreestanding
+LDFLAGS = $(CPU) -nostdlib -T linker.ld
+
+OBJS    = startup.o main.o
+
+ifeq ($(OS),Windows_NT)
+    RM_FILES = del /q $(OBJS) firmware.elf
+else
+    RM_FILES = rm -f $(OBJS) firmware.elf
+endif
+
+all: firmware.elf
+
+firmware.elf: $(OBJS) linker.ld
+	$(CC) $(LDFLAGS) $(OBJS) -o $@
+
+%.o: src/%.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+run: firmware.elf
+	$(RENODE) blink.resc
+
+clean:
+	$(RM_FILES)
+
+.PHONY: all run clean
