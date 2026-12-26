@@ -10,5 +10,5 @@ logLevel -1 sysbus.gpioPortD.UserLED
 # Open a window that shows the UART output
 showAnalyzer sysbus.usart2
 
-# Run the chip for one second
-emulation RunFor "1"
+# Run the chip until we stop it
+start

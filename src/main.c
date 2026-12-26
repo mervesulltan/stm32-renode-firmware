@@ -1,4 +1,4 @@
-#include <stdint.h>
+#include <stdbool.h>
 #include "gpio.h"
 #include "rcc.h"
 #include "uart.h"
@@ -6,24 +6,31 @@
 #define LED_PORT  GPIOD
 #define LED_PIN   12U    /* green LED: PD12 */
 
-static void delay(volatile uint32_t count)
-{
-    while (count > 0U) {
-        count--;
-    }
-}
-
 int main(void)
 {
+    char c;
+
     rcc_enable(RCC_GPIOD);
     gpio_init_output(LED_PORT, LED_PIN);
 
     uart_init();
-    uart_write_string("Merhaba, ben sanal STM32!\r\n");
+    uart_write_string("1 = LED yak, 0 = LED sondur\r\n");
 
     while (1) {
-        gpio_toggle(LED_PORT, LED_PIN);
-        uart_write_string("LED degisti\r\n");
-        delay(1000000U);
+        if (!uart_read_char(&c)) {
+            continue;                 /* no key yet, look again */
+        }
+
+        if (c == '1') {
+            gpio_write(LED_PORT, LED_PIN, true);
+            uart_write_string("LED yandi\r\n");
+        } else if (c == '0') {
+            gpio_write(LED_PORT, LED_PIN, false);
+            uart_write_string("LED sondu\r\n");
+        } else {
+            uart_write_string("Bilinmeyen tus: ");
+            uart_write_char(c);
+            uart_write_string("\r\n");
+        }
     }
 }
