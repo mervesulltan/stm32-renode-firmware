@@ -82,3 +82,23 @@ gpio_status_t gpio_read(const gpio_regs_t *port, uint32_t pin, bool *level)
     *level = (READ_BIT(port->IDR, pin) != 0U);
     return GPIO_OK;
 }
+
+gpio_status_t gpio_init_alternate(gpio_regs_t *port, uint32_t pin, uint32_t af)
+{
+    gpio_status_t st = check(port, pin);
+    if (st != GPIO_OK) {
+        return st;
+    }
+
+    /* Each pin has a 4-bit field: pins 0-7 in AFR[0], pins 8-15 in AFR[1]. */
+    uint32_t index = pin / 8U;
+    uint32_t shift = (pin % 8U) * 4U;
+    uint32_t value = port->AFR[index];
+
+    value &= ~(0xFU << shift);
+    value |= ((af & 0xFU) << shift);
+    port->AFR[index] = value;
+
+    set_mode(port, pin, 2U);      /* 10 = alternate function */
+    return GPIO_OK;
+}

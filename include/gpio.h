@@ -15,6 +15,7 @@ typedef enum {
 
 gpio_status_t gpio_init_output(gpio_regs_t *port, uint32_t pin);
 gpio_status_t gpio_init_input(gpio_regs_t *port, uint32_t pin);
+gpio_status_t gpio_init_alternate(gpio_regs_t *port, uint32_t pin, uint32_t af);
 gpio_status_t gpio_write(gpio_regs_t *port, uint32_t pin, bool level);
 gpio_status_t gpio_toggle(gpio_regs_t *port, uint32_t pin);
 gpio_status_t gpio_read(const gpio_regs_t *port, uint32_t pin, bool *level);

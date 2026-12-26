@@ -5,7 +5,7 @@ CPU     = -mcpu=cortex-m4 -mthumb
 CFLAGS  = $(CPU) -std=c11 -Wall -Wextra -O0 -g -ffreestanding -Iinclude
 LDFLAGS = $(CPU) -nostdlib -T linker.ld
 
-OBJS    = startup.o main.o gpio.o
+OBJS    = startup.o main.o gpio.o uart.o
 HEADERS = $(wildcard include/*.h)
 
 ifeq ($(OS),Windows_NT)
