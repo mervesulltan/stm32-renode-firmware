@@ -3,9 +3,9 @@ RENODE ?= C:/renode/renode_1.17.1-portable/renode.exe
 
 CPU     = -mcpu=cortex-m4 -mthumb
 CFLAGS  = $(CPU) -std=c11 -Wall -Wextra -O0 -g -ffreestanding -Iinclude
-LDFLAGS = $(CPU) -nostdlib -T linker.ld
+LDFLAGS = $(CPU) -nostartfiles --specs=nano.specs -T linker.ld
 
-OBJS    = startup.o main.o gpio.o uart.o
+OBJS    = $(patsubst src/%.c,%.o,$(wildcard src/*.c))
 HEADERS = $(wildcard include/*.h)
 
 ifeq ($(OS),Windows_NT)

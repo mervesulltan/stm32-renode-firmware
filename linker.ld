@@ -22,6 +22,12 @@ SECTIONS
         . = ALIGN(4);
     } > FLASH
 
+        .ARM.exidx :
+    {
+        *(.ARM.exidx*)
+        . = ALIGN(4);
+    } > FLASH
+
     _sidata = LOADADDR(.data);
 
     .data :
